@@ -1,0 +1,1094 @@
+/* Reset and base styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: #D936A0; /* ← QUITA el !important de aquí */
+    min-height: 100vh;
+    padding: 20px;
+    transition: background 0.8s ease-in-out;
+}
+
+/* Container */
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* Typewriter animation for title */
+@keyframes typewriter {
+    from { 
+        width: 0; 
+    }
+    to { 
+        width: 100%; 
+    }
+}
+
+:root {
+    --tab-accent-color: #D936A0; /* Color por defecto actualizado */
+}
+
+.title-container {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.title {
+    font-family: 'Georgia', serif;
+    font-size: 4rem;
+    font-weight: bold;
+    display: inline-block;
+    color: white; /* Letras blancas para buen contraste */
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.3); /* Sombra más pronunciada */
+    position: relative;
+    cursor: pointer;
+    transition: all 0.5s ease;
+    background: none !important; /* Elimina cualquier fondo */
+    -webkit-background-clip: initial !important;
+    background-clip: initial !important;
+}
+
+/* Typewriter animation only on page load */
+.title.loading {
+    overflow: hidden;
+    border-right: 4px solid white;
+    white-space: nowrap;
+    animation: 
+        typewriter 4s steps(40) 1s 1 normal both,
+        blink 0.75s step-end infinite;
+}
+
+/* Actualizar la animación blink para usar blanco */
+@keyframes blink {
+    0%, 50% { 
+        border-color: transparent; 
+    }
+    51%, 100% { 
+        border-color: white; /* Borde blanco */
+    }
+}
+
+/* Jump animation on hover */
+.title:not(.loading):hover {
+    animation: jump 0.5s ease;
+}
+
+@keyframes jump {
+    0%, 100% { 
+        transform: translateY(0) scale(1); 
+    }
+    25% { 
+        transform: translateY(-15px) scale(1.05); 
+    }
+    50% { 
+        transform: translateY(-5px) scale(1.02); 
+    }
+    75% { 
+        transform: translateY(-10px) scale(1.03); 
+    }
+}
+
+/* Tabs styles */
+.tabs-section {
+    margin-bottom: 2rem;
+}
+
+.tabs-container {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    padding: 0.5rem 1rem;
+    border-radius: 8px 8px 0 0;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    animation: slideIn 1s ease-out;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.tabs-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+}
+
+.tabs-list {
+    display: flex;
+    gap: 0.3rem;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    flex: 1;
+    padding: 0.2rem 0;
+}
+
+/* Google Chrome Style Tabs */
+.tab {
+    padding: 0.6rem 1.2rem;
+    border-radius: 8px 8px 0 0;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 1px solid transparent;
+    border-bottom: none;
+    font-weight: 500;
+    color: #000000 !important;
+    white-space: nowrap;
+    flex-shrink: 0;
+    position: relative;
+    background: linear-gradient(to bottom, 
+        var(--tab-color, #f8f9fa) 0%, 
+        color-mix(in srgb, var(--tab-color, #f8f9fa) 80%, black) 100%);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    min-width: 120px;
+    text-align: center;
+    overflow: hidden;
+}
+
+.tab::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: transparent;
+    transition: background-color 0.3s ease;
+}
+
+.tab:hover {
+    transform: translateY(-2px);
+    background: linear-gradient(to bottom, 
+        color-mix(in srgb, var(--tab-color, #ffffff) 90%, white) 0%,
+        color-mix(in srgb, var(--tab-color, #f1f3f4) 70%, white) 100%);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    border-color: #dadce0;
+    z-index: 2;
+}
+
+.tab:hover::before {
+    background: currentColor;
+    opacity: 0.6;
+}
+
+.tab.active {
+    background: linear-gradient(to bottom, 
+        color-mix(in srgb, var(--tab-color, #ffffff) 95%, white) 0%,
+        color-mix(in srgb, var(--tab-color, #f8f9fa) 85%, white) 100%);
+    border-color: #dadce0;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    z-index: 3;
+}
+
+.tab.active::before {
+    background: currentColor;
+    opacity: 1;
+}
+
+/* Tabs actions */
+.tabs-actions {
+    display: flex;
+    gap: 0.5rem;
+    flex-shrink: 0;
+}
+
+.add-tab-btn,
+button.primary {
+    background: linear-gradient(135deg, var(--tab-accent-color), color-mix(in srgb, var(--tab-accent-color) 70%, black)) !important;
+    color: white;
+    border: none;
+    padding: 0.6rem 1rem;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 500;
+    font-size: 0.9rem;
+    white-space: nowrap;
+}
+
+.add-tab-btn:hover,
+button.primary:hover {
+    background: linear-gradient(135deg, color-mix(in srgb, var(--tab-accent-color) 90%, black), color-mix(in srgb, var(--tab-accent-color) 60%, black)) !important;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px color-mix(in srgb, var(--tab-accent-color) 30%, transparent) !important;
+}
+
+.add-tab-btn:hover,
+button.primary:hover {
+    background: linear-gradient(135deg, color-mix(in srgb, var(--tab-accent-color) 90%, black), color-mix(in srgb, var(--tab-accent-color) 60%, black)) !important;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px color-mix(in srgb, var(--tab-accent-color) 30%, transparent) !important;
+}
+
+/* También actualiza los botones dentro de los modales */
+#save-tab,
+#save-character {
+    background: linear-gradient(135deg, var(--tab-accent-color), color-mix(in srgb, var(--tab-accent-color) 70%, black)) !important;
+}
+
+#save-tab:hover,
+#save-character:hover {
+    background: linear-gradient(135deg, color-mix(in srgb, var(--tab-accent-color) 90%, black), color-mix(in srgb, var(--tab-accent-color) 60%, black)) !important;
+}
+
+/* Botón Add New Character */
+#add-character-btn {
+    background: linear-gradient(135deg, var(--tab-accent-color), color-mix(in srgb, var(--tab-accent-color) 70%, black)) !important;
+    color: white;
+    border: none;
+    padding: 1rem 2rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+#add-character-btn:hover {
+    background: linear-gradient(135deg, color-mix(in srgb, var(--tab-accent-color) 90%, black), color-mix(in srgb, var(--tab-accent-color) 60%, black)) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px color-mix(in srgb, var(--tab-accent-color) 30%, transparent) !important;
+}
+
+/* Asegurar que los botones de los modales también usen el color */
+.modal-actions button.primary {
+    background: linear-gradient(135deg, var(--tab-accent-color), color-mix(in srgb, var(--tab-accent-color) 70%, black)) !important;
+}
+
+.modal-actions button.primary:hover {
+    background: linear-gradient(135deg, color-mix(in srgb, var(--tab-accent-color) 90%, black), color-mix(in srgb, var(--tab-accent-color) 60%, black)) !important;
+}
+
+.edit-tab-btn {
+    background: linear-gradient(135deg, #5f6368, #4e5256);
+    color: white;
+    border: none;
+    padding: 0.6rem 1rem;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 500;
+    font-size: 0.9rem;
+    white-space: nowrap;
+}
+
+.edit-tab-btn:hover {
+    background: linear-gradient(135deg, #4e5256, #3c4043);
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(95, 99, 104, 0.3);
+}
+
+.edit-tab-btn:disabled {
+    background: #f1f3f4;
+    color: #9aa0a6;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* Scrollbar for tabs */
+.tabs-list::-webkit-scrollbar {
+    height: 4px;
+}
+
+.tabs-list::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 2px;
+}
+
+.tabs-list::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 2px;
+}
+
+.tabs-list::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8;
+}
+
+/* Characters grid */
+.characters-section {
+    margin-top: 2rem;
+}
+
+.section-title {
+    font-size: 2rem;
+    color: white;
+    text-align: center;
+    margin-bottom: 1.5rem;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+/* Characters grid - TAMAÑO COMPLETAMENTE FIJO */
+.characters-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 300px));
+    gap: 1.5rem;
+    padding: 1rem 0;
+    margin: 0;
+    justify-content: center; /* Centra las tarjetas */
+}
+
+/* CHARACTER CARD - TAMAÑO COMPLETAMENTE FIJO CON SCROLL INTERNO */
+.character-card {
+    background: white;
+    border-radius: 15px;
+    padding: 1.5rem;
+    box-shadow: none !important;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    animation: blurEntrance 0.8s ease;
+    filter: grayscale(50%);
+    border: 3px solid transparent;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+    margin: 0;
+    
+    /* TAMAÑO COMPLETAMENTE FIJO */
+    width: 300px; /* Ancho fijo */
+    height: 380px; /* Altura fija */
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0; /* Evita que se encoja */
+}
+
+/* Contenedor de imagen con altura fija */
+.character-image-container {
+    position: relative;
+    width: 100%;
+    height: 160px; /* Altura fija para imágenes */
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 1rem;
+    flex-shrink: 0; /* No se encoge */
+}
+
+.character-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Mantiene proporción de la imagen */
+    transition: opacity 0.5s ease;
+}
+
+/* Contenedor de contenido con scroll */
+.character-content {
+    flex: 1; /* Toma el espacio restante */
+    overflow-y: auto; /* Scroll vertical cuando hay mucho contenido */
+    padding-right: 5px; /* Espacio para el scroll */
+}
+
+/* Personalizar scrollbar */
+.character-content::-webkit-scrollbar {
+    width: 4px;
+}
+
+.character-content::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 2px;
+}
+
+.character-content::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 2px;
+}
+
+.character-content::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8;
+}
+
+/* Ajustar elementos dentro del contenido */
+.character-content .stars {
+    color: #ffd700;
+    font-size: 1.4rem;
+    margin-bottom: 0.8rem;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+}
+
+.character-content .character-name {
+    font-size: 1.4rem;
+    font-weight: bold;
+    margin-bottom: 0.8rem;
+    color: #333;
+}
+
+.character-content .character-gender,
+.character-content .character-age {
+    font-size: 1rem;
+    color: #666;
+    margin-bottom: 0.3rem;
+}
+
+.character-content .character-custom-field {
+    font-size: 0.9rem;
+    color: #555;
+    margin-bottom: 0.3rem;
+    padding: 0.2rem 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.character-content .character-custom-field:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+}
+
+.character-content .character-custom-field strong {
+    color: #333;
+}
+
+/* IMÁGENES SIEMPRE EN COLOR */
+.character-image-container,
+.character-image,
+.sliding-images-container,
+.sliding-image,
+.character-card img {
+    filter: grayscale(0%) !important;
+}
+
+/* ESTRELLAS EN GRIS POR DEFECTO */
+.character-card .stars {
+    filter: grayscale(100%);
+    transition: filter 0.4s ease;
+}
+
+/* HOVER - SOLO HALO DE COLOR */
+.character-card:hover {
+    transform: scale(1.08) translateY(-5px);
+    filter: grayscale(0%) !important;
+    box-shadow: 0 0 0 4px var(--character-border-color, #000000) !important;
+    border-width: 2px !important;
+    border-style: solid !important;
+    z-index: 10;
+    position: relative;
+}
+
+/* ESTRELLAS A COLOR EN HOVER */
+.character-card:hover .stars {
+    filter: grayscale(0%);
+}
+
+.character-image-container {
+    position: relative;
+    width: 100%;
+    height: 200px;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 1rem;
+}
+
+.character-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: opacity 0.5s ease;
+}
+
+.stars {
+    color: #ffd700;
+    font-size: 1.4rem;
+    margin-bottom: 0.8rem;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+}
+
+.character-name {
+    font-size: 1.4rem;
+    font-weight: bold;
+    margin-bottom: 0.8rem;
+    color: #333;
+}
+
+.character-gender, .character-age {
+    font-size: 1rem;
+    color: #666;
+    margin-bottom: 0.3rem;
+}
+
+/* Form Layout */
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+/* Sections */
+.custom-fields-section,
+.images-section {
+    margin: 2rem 0;
+    padding: 1.5rem;
+    background: #f8f9fa;
+    border-radius: 10px;
+    border-left: 4px solid var(--tab-accent-color) !important; /* Línea de color */
+    transition: border-left-color 0.5s ease;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.section-header h4 {
+    margin: 0;
+    color: #333;
+}
+
+/* Custom Fields */
+.custom-field {
+    display: grid;
+    grid-template-columns: 1fr 2fr auto;
+    gap: 0.5rem;
+    align-items: end;
+    margin-bottom: 1rem;
+    padding: 1rem;
+    background: white;
+    border-radius: 8px;
+    border: 1px solid #e0e0e0;
+}
+
+.custom-field input {
+    margin-bottom: 0;
+}
+
+.remove-field {
+    background: #dc3545;
+    color: white;
+    border: none;
+    padding: 0.5rem;
+    border-radius: 4px;
+    cursor: pointer;
+    height: fit-content;
+}
+
+.remove-field:hover {
+    background: #c82333;
+}
+
+/* Images Section */
+.image-input-group {
+    margin-bottom: 1rem;
+    padding: 1rem;
+    background: white;
+    border-radius: 8px;
+    border: 1px solid #e0e0e0;
+}
+
+.image-input-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: bold;
+}
+
+.image-url {
+    width: 100%;
+    padding: 0.5rem;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+.image-actions {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+}
+
+.remove-image {
+    background: #dc3545;
+    color: white;
+    border: none;
+    padding: 0.3rem 0.6rem;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.8rem;
+}
+
+.set-main {
+    background: #28a745;
+    color: white;
+    border: none;
+    padding: 0.3rem 0.6rem;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.8rem;
+}
+
+.set-main:hover {
+    background: #218838;
+}
+
+.image-order-input {
+    width: 60px;
+    padding: 0.3rem;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+/* Sliding Images Animation - MEJORADO */
+.sliding-images-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 10px;
+}
+
+.sliding-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    top: 0;
+    transition: left 1.5s cubic-bezier(0.25, 0.46, 0.45, 0.94), 
+                opacity 1.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* Small buttons */
+button.small {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.8rem;
+}
+
+/* Improved modal gallery */
+.thumbnail-images {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin: 1rem 0;
+}
+
+.thumbnail {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.thumbnail:hover {
+    transform: scale(1.1);
+    border-color: #007bff;
+}
+
+.thumbnail.active {
+    transform: scale(1.1);
+    border-color: #007bff;
+    box-shadow: 0 4px 8px rgba(0, 123, 255, 0.3);
+}
+
+.gallery-controls {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.gallery-controls button {
+    padding: 0.5rem 1rem;
+}
+
+@keyframes blurEntrance {
+    from { 
+        opacity: 0; 
+        filter: blur(15px) grayscale(100%);
+        transform: scale(0.8) translateY(20px);
+    }
+    to { 
+        opacity: 1; 
+        filter: blur(0) grayscale(100%);
+        transform: scale(1) translateY(0);
+    }
+}
+
+/* Modal styles */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    z-index: 1000;
+    backdrop-filter: blur(5px);
+}
+
+.modal-content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: white;
+    padding: 2.5rem;
+    border-radius: 20px;
+    max-width: 500px;
+    width: 90%;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.character-modal {
+    max-width: 900px;
+    width: 95%;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: flex-end;
+    margin-top: 2rem;
+}
+
+/* Buttons */
+button {
+    padding: 0.8rem 1.5rem;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: bold;
+}
+
+button.danger {
+    background: linear-gradient(135deg, #dc3545, #c82333);
+    color: white;
+}
+
+button.danger:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(220, 53, 69, 0.4);
+}
+
+button.secondary {
+    background: linear-gradient(135deg, #6c757d, #545b62);
+    color: white;
+}
+
+button.secondary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(108, 117, 125, 0.4);
+}
+
+/* Form styles */
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: bold;
+    color: #333;
+}
+
+.form-group input, 
+.form-group textarea, 
+.form-group select {
+    width: 100%;
+    padding: 0.8rem;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+}
+
+.form-group input:focus, 
+.form-group textarea:focus, 
+.form-group select:focus {
+    outline: none;
+    border-color: #007bff;
+}
+
+/* Image gallery in modal */
+.image-gallery {
+    margin-bottom: 2rem;
+}
+
+.main-image {
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
+.main-image img {
+    max-width: 100%;
+    max-height: 400px;
+    border-radius: 10px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+.thumbnail-images {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.thumbnail {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.thumbnail:hover, .thumbnail.active {
+    transform: scale(1.1);
+    border-color: #007bff;
+}
+
+/* Character info in modal */
+.character-info {
+    display: grid;
+    gap: 1rem;
+}
+
+.character-info p {
+    margin: 0;
+    padding: 0.8rem;
+    background: #f8f9fa;
+    border-radius: 8px;
+    border-left: 4px solid #007bff;
+}
+
+.character-info strong {
+    color: #333;
+}
+
+/* Responsive design */
+@media (max-width: 1200px) {
+    .characters-grid {
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .title {
+        font-size: 2.5rem;
+    }
+    
+    .characters-grid {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1rem;
+    }
+    
+    .tabs-list {
+        flex-wrap: wrap;
+    }
+    
+    .tabs-header {
+        flex-direction: column;
+        gap: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .title {
+        font-size: 2rem;
+    }
+    
+    .characters-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .modal-content {
+        padding: 1.5rem;
+    }
+    
+    .modal-actions {
+        flex-direction: column;
+    }
+}
+
+.character-custom-field {
+    font-size: 0.9rem;
+    color: #555;
+    margin-bottom: 0.3rem;
+    padding: 0.2rem 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.character-custom-field:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+}
+
+.character-custom-field strong {
+    color: #333;
+}
+
+/* Responsive design para tarjetas de tamaño fijo */
+@media (max-width: 1200px) {
+    .characters-grid {
+        grid-template-columns: repeat(auto-fill, minmax(280px, 280px));
+    }
+    
+    .character-card {
+        width: 280px;
+        height: 360px;
+    }
+}
+
+@media (max-width: 768px) {
+    .characters-grid {
+        grid-template-columns: repeat(auto-fill, minmax(260px, 260px));
+        gap: 1rem;
+    }
+    
+    .character-card {
+        width: 260px;
+        height: 340px;
+        padding: 1rem;
+    }
+    
+    .character-image-container {
+        height: 140px;
+    }
+}
+
+@media (max-width: 600px) {
+    .characters-grid {
+        grid-template-columns: repeat(auto-fill, minmax(240px, 240px));
+    }
+    
+    .character-card {
+        width: 240px;
+        height: 320px;
+    }
+    
+    .character-image-container {
+        height: 120px;
+    }
+}
+
+@media (max-width: 480px) {
+    .characters-grid {
+        grid-template-columns: 1fr;
+        justify-content: stretch;
+    }
+    
+    .character-card {
+        width: 100%;
+        max-width: 300px;
+        height: 320px;
+        margin: 0 auto;
+    }
+}
+
+/* ===== NUEVOS COLORES PERSONALIZADOS ===== */
+
+/* Botones de eliminar - Color #af4c7f */
+.remove-field,
+.remove-image,
+button.danger,
+#edit-delete-character,
+#delete-tab {
+    background: linear-gradient(135deg, #af4c7f, #8c3a63) !important;
+    color: white;
+    border: none;
+    padding: 0.5rem;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.remove-field:hover,
+.remove-image:hover,
+button.danger:hover,
+#edit-delete-character:hover,
+#delete-tab:hover {
+    background: linear-gradient(135deg, #8c3a63, #6a2948) !important;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(175, 76, 127, 0.3) !important;
+}
+
+/* Botones Main - Color #F566CD */
+.set-main[style*="background: #007bff"],
+.set-main:not([style]) {
+    background: #f5aee1 !important;
+    color: white;
+}
+
+.set-main[style*="background: #007bff"]:hover,
+.set-main:not([style]):hover {
+    background: #f7bae5 !important;
+    transform: translateY(-1px);
+}
+
+/* Botones Set as Main - Color #FBBCE9 */
+.set-main {
+    background: #fcccee !important;
+    color: #333;
+    border: none;
+    padding: 0.3rem 0.6rem;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.set-main:hover {
+    background: #f8c9ea !important;
+    transform: translateY(-1px);
+}
+
+/* Estrellas - Color de la tab seleccionada */
+.stars {
+    color: var(--tab-accent-color) !important;
+    font-size: 1.4rem;
+    margin-bottom: 0.8rem;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+    transition: color 0.5s ease;
+}
+
+/* Galería de imágenes - Bordes del color de la tab */
+.thumbnail:hover,
+.thumbnail.active {
+    transform: scale(1.1);
+    border-color: var(--tab-accent-color) !important;
+    box-shadow: 0 4px 8px color-mix(in srgb, var(--tab-accent-color) 30%, transparent) !important;
+}
+
+/* Información del character - Línea azul cambia a color de la tab */
+.character-info p {
+    margin: 0;
+    padding: 0.8rem;
+    background: #f8f9fa;
+    border-radius: 8px;
+    border-left: 4px solid var(--tab-accent-color) !important;
+    transition: border-left-color 0.5s ease;
+}
+
+/* Botones grises - Cambian al color de la tab en hover */
+.edit-tab-btn,
+button.secondary,
+#edit-cancel-character,
+#cancel-tab,
+#cancel-character,
+.gallery-controls button {
+    background: linear-gradient(135deg, #6c757d, #545b62) !important;
+    color: white;
+    border: none;
+    padding: 0.8rem 1.5rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease !important;
+    font-weight: bold;
+}
+
+.edit-tab-btn:hover,
+button.secondary:hover,
+#edit-cancel-character:hover,
+#cancel-tab:hover,
+#cancel-character:hover,
+.gallery-controls button:hover {
+    background: linear-gradient(135deg, var(--tab-accent-color), color-mix(in srgb, var(--tab-accent-color) 70%, black)) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px color-mix(in srgb, var(--tab-accent-color) 30%, transparent) !important;
+}
+
+
+

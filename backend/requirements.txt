@@ -1,0 +1,36 @@
+fastapi==0.104.1
+uvicorn==0.24.0
+sqlalchemy==2.0.23
+psycopg2-binary==2.9.9
+python-dotenv==1.0.0
+python-multipart==0.0.6
+
+#Descarga en caso que no funcione lo de arriva (casi nunca funciona al 100%)
+# pip install fastapi uvicorn sqlalchemy psycopg2-binary python-dotenv python-multipart 
+
+#Ejecutamos base de datos:
+# cd backend python setup_database.py
+
+#Ejecutar prueba de conexion con base de datos
+# python test_connection.py
+
+#Ejecutamos el servidor
+# uvicorn app.main:app --reload
+
+#Ejecutar base de datos siempre que no se esten mostrando los datos
+# cd "C:\Users\anaso\OneDrive\Escritorio\Programming\Paginas Web\character-archive"
+# cd backend
+# & ".\venv\Scripts\Activate.ps1"
+# uvicorn app.main:app --reload
+
+#Para detener el servidor en caso necesario
+# Ctrl + C
+
+
+#Para debugear donde tenga problemas agrego lo siguiente:
+# this.debugCurrentState();
+
+
+#Ahora en el navegador 
+# http://localhost:8000 (debería mostrar el mensaje de la API)
+# http://localhost:8000/docs (documentación automática de la API)

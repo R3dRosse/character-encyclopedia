@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Character Encyclopedia</title>
+    <link rel="stylesheet" href="styles/styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Title Section -->
+        <header class="title-container">
+            <h1 id="main-title" class="title loading">The Character Encyclopedia</h1>
+        </header>
+
+        <!-- Tabs Section -->
+        <section class="tabs-section">
+            <div id="tabs-container" class="tabs-container">
+                <div class="tabs-header">
+                    <div class="tabs-list" id="tabs-list">
+                        <!-- Tabs will be dynamically added here -->
+                    </div>
+                    <div class="tabs-actions">
+                        <button id="edit-tab-btn" class="edit-tab-btn">Edit Current Tab</button>
+                        <button id="add-tab-btn" class="add-tab-btn">+ Add New Tab</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Characters Section -->
+        <section class="characters-section">
+            <h2 class="section-title" id="current-tab-title">Characters</h2>
+            <div id="characters-grid" class="characters-grid">
+                <!-- Character cards will be dynamically added here -->
+            </div>
+        </section>
+
+        <!-- Add Character Button -->
+        <div class="add-character-container" style="text-align: center; margin-top: 2rem;">
+            <button id="add-character-btn" class="add-tab-btn" style="font-size: 1.2rem; padding: 1rem 2rem;">
+                + Add New Character
+            </button>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <!-- Tab Modal -->
+    <div id="tab-modal" class="modal">
+        <div class="modal-content">
+            <h3 style="margin-bottom: 1.5rem;" id="tab-modal-title">Create New Tab</h3>
+            <div class="form-group">
+                <label for="tab-name">Tab Name</label>
+                <input type="text" id="tab-name" placeholder="Enter tab name">
+            </div>
+            <div class="form-group">
+                <label for="tab-color">Tab Color</label>
+                <input type="color" id="tab-color" value="#4CAF50" style="width: 100%; height: 50px;">
+            </div>
+            <div class="form-group" id="tab-position-group" style="display: none;">
+                <label for="tab-position">Position (0 = first tab)</label>
+                <input type="number" id="tab-position" min="1" value="1">
+            </div>
+            <div class="modal-actions">
+                <button id="save-tab" class="primary">Create Tab</button>
+                <button id="delete-tab" class="danger" style="display: none;">Delete Tab</button>
+                <button id="cancel-tab" class="secondary">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Character Modal -->
+    <div id="character-modal" class="modal">
+        <div class="modal-content character-modal">
+            <!-- Character details will be loaded here -->
+        </div>
+    </div>
+
+    <!-- Add Character Modal -->
+    <div id="add-character-modal" class="modal">
+        <div class="modal-content" style="max-width: 700px;">
+            <h3 style="margin-bottom: 1.5rem;">Add New Character</h3>
+            <form id="character-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="character-name">Name *</label>
+                        <input type="text" id="character-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="character-stars">Rating</label>
+                        <select id="character-stars">
+                            <option value="1">★☆☆☆☆</option>
+                            <option value="2">★★☆☆☆</option>
+                            <option value="3">★★★☆☆</option>
+                            <option value="4">★★★★☆</option>
+                            <option value="5" selected>★★★★★</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Default Fields -->
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="character-gender">Gender</label>
+                        <input type="text" id="character-gender" placeholder="Optional">
+                    </div>
+                    <div class="form-group">
+                        <label for="character-age">Age</label>
+                        <input type="text" id="character-age" placeholder="Optional">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="character-likes">Likes</label>
+                    <textarea id="character-likes" placeholder="Optional" rows="2"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="character-dislikes">Dislikes</label>
+                    <textarea id="character-dislikes" placeholder="Optional" rows="2"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="character-more">Additional Info</label>
+                    <textarea id="character-more" placeholder="Optional" rows="2"></textarea>
+                </div>
+
+                <!-- Custom Fields Section -->
+                <div class="custom-fields-section">
+                    <div class="section-header">
+                        <h4>Custom Fields</h4>
+                        <button type="button" id="add-custom-field" class="secondary small">+ Add Field</button>
+                    </div>
+                    <div id="custom-fields-container">
+                        <!-- Custom fields will be added here dynamically -->
+                    </div>
+                </div>
+
+                <!-- Images Section -->
+                <div class="images-section">
+                    <div class="section-header">
+                        <h4>Images</h4>
+                        <button type="button" id="add-image-url" class="secondary small">+ Add Image URL</button>
+                    </div>
+                    <div id="images-container">
+                        <div class="image-input-group">
+                            <label>Main Image URL *</label>
+                            <input type="text" class="image-url" placeholder="https://example.com/image.jpg" required>
+                            <input type="number" class="image-order" value="0" min="0" style="display: none;">
+                            <input type="checkbox" class="is-main" checked style="display: none;">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="submit" class="primary">Create Character</button>
+                    <button type="button" id="cancel-character" class="secondary">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Edit Character Modal -->
+    <div id="edit-character-modal" class="modal">
+        <div class="modal-content" style="max-width: 800px;">
+            <h3 style="margin-bottom: 1.5rem;">Edit Character</h3>
+            <form id="edit-character-form">
+                <!-- El contenido se llenará dinámicamente -->
+            </form>
+        </div>
+    </div>
+
+    <script src="scripts/app.js"></script>
+</body>
+</html>
+
